@@ -486,17 +486,51 @@ export function DeliveryLanding({ config }: Props) {
                             <Plus className="h-3.5 w-3.5" />
                             Montar
                           </button>
-                        ) : (
-                          <button
-                            type="button"
-                            onClick={() => adicionarSimples(prod)}
-                            style={{ borderColor: tema.accent }}
-                            className="inline-flex items-center gap-1.5 rounded-full border px-5 py-2.5 text-xs font-semibold uppercase tracking-wider"
-                          >
-                            <Plus className="h-3.5 w-3.5" />
-                            Adicionar
-                          </button>
-                        )}
+                        ) : (() => {
+                          const itemNoCarrinho = carrinho.find(
+                            (i) => i.produtoId === prod.id && !i.tamanho
+                          );
+                          if (itemNoCarrinho) {
+                            return (
+                              <div
+                                style={{ borderColor: tema.accent }}
+                                className="inline-flex items-center gap-2 rounded-full border px-1.5 py-1"
+                              >
+                                <button
+                                  type="button"
+                                  onClick={() => alterarQtdCarrinho(itemNoCarrinho.uid, -1)}
+                                  aria-label={`Diminuir ${prod.nome}`}
+                                  className="inline-flex h-7 w-7 items-center justify-center rounded-full transition-opacity hover:opacity-75"
+                                >
+                                  <Minus className="h-3.5 w-3.5" />
+                                </button>
+                                <span className="min-w-[20px] text-center text-sm font-semibold">
+                                  {itemNoCarrinho.quantidade}
+                                </span>
+                                <button
+                                  type="button"
+                                  onClick={() => alterarQtdCarrinho(itemNoCarrinho.uid, 1)}
+                                  aria-label={`Aumentar ${prod.nome}`}
+                                  style={{ backgroundColor: tema.ctaBg, color: tema.ctaText }}
+                                  className="inline-flex h-7 w-7 items-center justify-center rounded-full"
+                                >
+                                  <Plus className="h-3.5 w-3.5" />
+                                </button>
+                              </div>
+                            );
+                          }
+                          return (
+                            <button
+                              type="button"
+                              onClick={() => adicionarSimples(prod)}
+                              style={{ borderColor: tema.accent }}
+                              className="inline-flex items-center gap-1.5 rounded-full border px-5 py-2.5 text-xs font-semibold uppercase tracking-wider"
+                            >
+                              <Plus className="h-3.5 w-3.5" />
+                              Adicionar
+                            </button>
+                          );
+                        })()}
                       </div>
                     </div>
                   </article>
