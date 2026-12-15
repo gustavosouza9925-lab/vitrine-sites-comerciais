@@ -74,8 +74,8 @@ export const SALAO_CONFIG = {
      * Substitua pelo WhatsApp comercial real (apenas dígitos, com DDI 55 + DDD).
      * Exemplo: "5511999999999"
      */
-    whatsappNumero: "5500999990000",
-    whatsappExibicao: "(00) 99999-0000 (Número ilustrativo)",
+    whatsappNumero: "5551999598698",
+    whatsappExibicao: "(51) 99959-8698",
     mensagemPadrao:
       "Olá! Gostaria de solicitar um agendamento na Maison Lumière. Poderiam me informar os horários disponíveis?",
 

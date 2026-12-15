@@ -131,8 +131,8 @@ export const DELIVERY_CONFIG: Record<"pizzaria" | "acai", DeliveryConfig> = {
       darkSectionText: "#F6EFE6",
     },
     contato: {
-      whatsappNumero: "5500999990000",
-      whatsappExibicao: "(00) 99999-0000 (Ilustrativo)",
+      whatsappNumero: "5551999598698",
+      whatsappExibicao: "(51) 99959-8698",
       instagramHandle: "@forneriapietra.demo",
       instagramUrl: "https://www.instagram.com/",
       enderecoLinha1: "Rua Itália, 145 — Esquina",
@@ -250,8 +250,8 @@ export const DELIVERY_CONFIG: Record<"pizzaria" | "acai", DeliveryConfig> = {
       darkSectionText: "#FAF7FC",
     },
     contato: {
-      whatsappNumero: "5500999990000",
-      whatsappExibicao: "(00) 99999-0000 (Ilustrativo)",
+      whatsappNumero: "5551999598698",
+      whatsappExibicao: "(51) 99959-8698",
       instagramHandle: "@acainativo.demo",
       instagramUrl: "https://www.instagram.com/",
       enderecoLinha1: "Av. Central, 620 — Loja 03",

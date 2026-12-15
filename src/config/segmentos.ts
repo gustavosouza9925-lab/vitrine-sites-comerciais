@@ -132,8 +132,8 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
       darkSectionText: "#F5EFE6",
     },
     contato: {
-      whatsappNumero: "5500999990000",
-      whatsappExibicao: "(00) 99999-0000 (Ilustrativo)",
+      whatsappNumero: "5551999598698",
+      whatsappExibicao: "(51) 99959-8698",
       mensagemPadrao:
         "Olá! Gostaria de agendar um horário na Barbearia Navalha & Cedro. Quais horários estão disponíveis?",
       instagramHandle: "@navalhaecedro.demo",
@@ -275,8 +275,8 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
       darkSectionText: "#F7F9F7",
     },
     contato: {
-      whatsappNumero: "5500999990000",
-      whatsappExibicao: "(00) 99999-0000 (Ilustrativo)",
+      whatsappNumero: "5551999598698",
+      whatsappExibicao: "(51) 99959-8698",
       mensagemPadrao:
         "Olá! Gostaria de agendar uma avaliação ou protocolo na Clínica Lumina Derme.",
       instagramHandle: "@luminaderme.demo",
@@ -418,8 +418,8 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
       darkSectionText: "#FDF8F6",
     },
     contato: {
-      whatsappNumero: "5500999990000",
-      whatsappExibicao: "(00) 99999-0000 (Ilustrativo)",
+      whatsappNumero: "5551999598698",
+      whatsappExibicao: "(51) 99959-8698",
       mensagemPadrao:
         "Olá! Gostaria de agendar um horário no Studio Véu & Verniz.",
       instagramHandle: "@veueverniz.demo",
@@ -569,8 +569,8 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
       darkSectionText: "#F6EFE6",
     },
     contato: {
-      whatsappNumero: "5500999990000",
-      whatsappExibicao: "(00) 99999-0000 (Ilustrativo)",
+      whatsappNumero: "5551999598698",
+      whatsappExibicao: "(51) 99959-8698",
       mensagemPadrao:
         "Olá! Gostaria de fazer um pedido na Forneria Pietra.",
       instagramHandle: "@forneriapietra.demo",
@@ -726,8 +726,8 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
       darkSectionText: "#FAF7FC",
     },
     contato: {
-      whatsappNumero: "5500999990000",
-      whatsappExibicao: "(00) 99999-0000 (Ilustrativo)",
+      whatsappNumero: "5551999598698",
+      whatsappExibicao: "(51) 99959-8698",
       mensagemPadrao:
         "Olá! Gostaria de fazer um pedido na Casa do Açaí Nativo.",
       instagramHandle: "@acainativo.demo",
@@ -872,8 +872,8 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
       darkSectionText: "#F9F6F0",
     },
     contato: {
-      whatsappNumero: "5500999990000",
-      whatsappExibicao: "(00) 99999-0000 (Ilustrativo)",
+      whatsappNumero: "5551999598698",
+      whatsappExibicao: "(51) 99959-8698",
       mensagemPadrao:
         "Olá! Gostaria de solicitar uma proposta personalizada da Maison Verbena para o meu evento.",
       instagramHandle: "@maisonverbena.eventos",

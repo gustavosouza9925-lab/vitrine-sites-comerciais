@@ -87,8 +87,8 @@ export const DEMOS_CONFIG: DemoSegmento[] = [
 export const COMERCIAL_CONFIG = {
   marcaComercial: "Studio Digital — Sites para Negócios Locais",
   subtitulo: "Criação de Sites & Landing Pages Profissionais",
-  whatsappComercial: "5500999990000",
-  whatsappExibicao: "(00) 99999-0000 — [Substituir pelo seu WhatsApp]",
+  whatsappComercial: "5551999598698",
+  whatsappExibicao: "(51) 99959-8698",
   instagramComercial: "@seu.instagram",
   emailComercial: "contato@seudominio.com.br",
   urlBaseDemonstracao: "https://vitrine-sites-comerciais.vercel.app",
