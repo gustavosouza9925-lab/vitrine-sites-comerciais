@@ -100,9 +100,13 @@ export function DeliveryLanding({ config }: Props) {
     setErroMontagem("");
   };
 
-  const adicionarSimples = (produto: ProdutoDelivery) => {
+  const adicionarSimples = (produto: ProdutoDelivery, variante?: OpcaoComPreco) => {
+    const chaveId = variante ? `${produto.id}::${variante.id}` : produto.id;
+    const nomeFinal = variante ? `${produto.nome} (${variante.nome})` : produto.nome;
+    const precoFinal = variante ? variante.precoCentavos : produto.precoCentavos || 0;
+
     setCarrinho((prev) => {
-      const existente = prev.find((i) => i.produtoId === produto.id && !i.tamanho);
+      const existente = prev.find((i) => i.produtoId === chaveId && !i.tamanho);
       if (existente) {
         return prev.map((i) =>
           i.uid === existente.uid ? { ...i, quantidade: i.quantidade + 1 } : i
@@ -111,11 +115,11 @@ export function DeliveryLanding({ config }: Props) {
       return [
         ...prev,
         {
-          uid: `${produto.id}-${Date.now()}`,
-          produtoId: produto.id,
-          nome: produto.nome,
+          uid: `${chaveId}-${Date.now()}`,
+          produtoId: chaveId,
+          nome: nomeFinal,
           quantidade: 1,
-          precoUnitarioCentavos: produto.precoCentavos || 0,
+          precoUnitarioCentavos: precoFinal,
         },
       ];
     });
@@ -439,7 +443,9 @@ export function DeliveryLanding({ config }: Props) {
               {produtosFiltrados.map((prod) => {
                 const menorPreco = prod.tamanhos
                   ? Math.min(...prod.tamanhos.map((t) => t.precoCentavos))
-                  : prod.precoCentavos || 0;
+                  : prod.variantes
+                    ? Math.min(...prod.variantes.map((v) => v.precoCentavos))
+                    : prod.precoCentavos || 0;
 
                 return (
                   <article
@@ -464,74 +470,141 @@ export function DeliveryLanding({ config }: Props) {
                       <p style={{ color: tema.textMuted }} className="mt-2 flex-1 text-sm leading-relaxed">
                         {prod.descricao}
                       </p>
-                      <div
-                        style={{ borderColor: tema.border }}
-                        className="mt-5 flex items-center justify-between border-t pt-4"
-                      >
-                        <div>
-                          <span style={{ color: tema.textMuted }} className="block text-[10px] uppercase">
-                            {prod.tamanhos ? "A partir de" : "Valor ilustrativo"}
-                          </span>
-                          <span className="text-base font-semibold">
-                            {formatarCentavos(menorPreco)}
-                          </span>
-                        </div>
-                        {prod.montavel ? (
-                          <button
-                            type="button"
-                            onClick={() => abrirMontagem(prod)}
-                            style={{ backgroundColor: tema.ctaBg, color: tema.ctaText }}
-                            className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-wider"
-                          >
-                            <Plus className="h-3.5 w-3.5" />
-                            Montar
-                          </button>
-                        ) : (() => {
-                          const itemNoCarrinho = carrinho.find(
-                            (i) => i.produtoId === prod.id && !i.tamanho
-                          );
-                          if (itemNoCarrinho) {
+
+                      {prod.variantes ? (
+                        <div
+                          style={{ borderColor: tema.border }}
+                          className="mt-4 space-y-2.5 border-t pt-4"
+                        >
+                          {prod.variantes.map((variante) => {
+                            const chaveId = `${prod.id}::${variante.id}`;
+                            const itemNoCarrinho = carrinho.find(
+                              (i) => i.produtoId === chaveId && !i.tamanho
+                            );
                             return (
                               <div
-                                style={{ borderColor: tema.accent }}
-                                className="inline-flex items-center gap-2 rounded-full border px-1.5 py-1"
+                                key={variante.id}
+                                className="flex items-center justify-between gap-2"
                               >
-                                <button
-                                  type="button"
-                                  onClick={() => alterarQtdCarrinho(itemNoCarrinho.uid, -1)}
-                                  aria-label={`Diminuir ${prod.nome}`}
-                                  className="inline-flex h-7 w-7 items-center justify-center rounded-full transition-opacity hover:opacity-75"
-                                >
-                                  <Minus className="h-3.5 w-3.5" />
-                                </button>
-                                <span className="min-w-[20px] text-center text-sm font-semibold">
-                                  {itemNoCarrinho.quantidade}
-                                </span>
-                                <button
-                                  type="button"
-                                  onClick={() => alterarQtdCarrinho(itemNoCarrinho.uid, 1)}
-                                  aria-label={`Aumentar ${prod.nome}`}
-                                  style={{ backgroundColor: tema.ctaBg, color: tema.ctaText }}
-                                  className="inline-flex h-7 w-7 items-center justify-center rounded-full"
-                                >
-                                  <Plus className="h-3.5 w-3.5" />
-                                </button>
+                                <div className="min-w-0">
+                                  <span className="block truncate text-xs font-medium">
+                                    {variante.nome}
+                                  </span>
+                                  <span style={{ color: tema.textMuted }} className="text-[11px]">
+                                    {formatarCentavos(variante.precoCentavos)}
+                                  </span>
+                                </div>
+                                {itemNoCarrinho ? (
+                                  <div
+                                    style={{ borderColor: tema.accent }}
+                                    className="inline-flex shrink-0 items-center gap-1.5 rounded-full border px-1 py-0.5"
+                                  >
+                                    <button
+                                      type="button"
+                                      onClick={() => alterarQtdCarrinho(itemNoCarrinho.uid, -1)}
+                                      aria-label={`Diminuir ${variante.nome}`}
+                                      className="inline-flex h-6 w-6 items-center justify-center rounded-full"
+                                    >
+                                      <Minus className="h-3 w-3" />
+                                    </button>
+                                    <span className="min-w-[18px] text-center text-xs font-semibold">
+                                      {itemNoCarrinho.quantidade}
+                                    </span>
+                                    <button
+                                      type="button"
+                                      onClick={() => alterarQtdCarrinho(itemNoCarrinho.uid, 1)}
+                                      aria-label={`Aumentar ${variante.nome}`}
+                                      style={{ backgroundColor: tema.ctaBg, color: tema.ctaText }}
+                                      className="inline-flex h-6 w-6 items-center justify-center rounded-full"
+                                    >
+                                      <Plus className="h-3 w-3" />
+                                    </button>
+                                  </div>
+                                ) : (
+                                  <button
+                                    type="button"
+                                    onClick={() => adicionarSimples(prod, variante)}
+                                    style={{ borderColor: tema.accent }}
+                                    className="inline-flex shrink-0 items-center gap-1 rounded-full border px-3 py-1.5 text-[11px] font-semibold uppercase tracking-wider"
+                                  >
+                                    <Plus className="h-3 w-3" />
+                                    Adicionar
+                                  </button>
+                                )}
                               </div>
                             );
-                          }
-                          return (
+                          })}
+                        </div>
+                      ) : (
+                        <div
+                          style={{ borderColor: tema.border }}
+                          className="mt-5 flex items-center justify-between border-t pt-4"
+                        >
+                          <div>
+                            <span style={{ color: tema.textMuted }} className="block text-[10px] uppercase">
+                              {prod.tamanhos ? "A partir de" : "Valor ilustrativo"}
+                            </span>
+                            <span className="text-base font-semibold">
+                              {formatarCentavos(menorPreco)}
+                            </span>
+                          </div>
+                          {prod.montavel ? (
                             <button
                               type="button"
-                              onClick={() => adicionarSimples(prod)}
-                              style={{ borderColor: tema.accent }}
-                              className="inline-flex items-center gap-1.5 rounded-full border px-5 py-2.5 text-xs font-semibold uppercase tracking-wider"
+                              onClick={() => abrirMontagem(prod)}
+                              style={{ backgroundColor: tema.ctaBg, color: tema.ctaText }}
+                              className="inline-flex items-center gap-1.5 rounded-full px-5 py-2.5 text-xs font-semibold uppercase tracking-wider"
                             >
                               <Plus className="h-3.5 w-3.5" />
-                              Adicionar
+                              Montar
                             </button>
-                          );
-                        })()}
-                      </div>
+                          ) : (() => {
+                            const itemNoCarrinho = carrinho.find(
+                              (i) => i.produtoId === prod.id && !i.tamanho
+                            );
+                            if (itemNoCarrinho) {
+                              return (
+                                <div
+                                  style={{ borderColor: tema.accent }}
+                                  className="inline-flex items-center gap-2 rounded-full border px-1.5 py-1"
+                                >
+                                  <button
+                                    type="button"
+                                    onClick={() => alterarQtdCarrinho(itemNoCarrinho.uid, -1)}
+                                    aria-label={`Diminuir ${prod.nome}`}
+                                    className="inline-flex h-7 w-7 items-center justify-center rounded-full transition-opacity hover:opacity-75"
+                                  >
+                                    <Minus className="h-3.5 w-3.5" />
+                                  </button>
+                                  <span className="min-w-[20px] text-center text-sm font-semibold">
+                                    {itemNoCarrinho.quantidade}
+                                  </span>
+                                  <button
+                                    type="button"
+                                    onClick={() => alterarQtdCarrinho(itemNoCarrinho.uid, 1)}
+                                    aria-label={`Aumentar ${prod.nome}`}
+                                    style={{ backgroundColor: tema.ctaBg, color: tema.ctaText }}
+                                    className="inline-flex h-7 w-7 items-center justify-center rounded-full"
+                                  >
+                                    <Plus className="h-3.5 w-3.5" />
+                                  </button>
+                                </div>
+                              );
+                            }
+                            return (
+                              <button
+                                type="button"
+                                onClick={() => adicionarSimples(prod)}
+                                style={{ borderColor: tema.accent }}
+                                className="inline-flex items-center gap-1.5 rounded-full border px-5 py-2.5 text-xs font-semibold uppercase tracking-wider"
+                              >
+                                <Plus className="h-3.5 w-3.5" />
+                                Adicionar
+                              </button>
+                            );
+                          })()}
+                        </div>
+                      )}
                     </div>
                   </article>
                 );

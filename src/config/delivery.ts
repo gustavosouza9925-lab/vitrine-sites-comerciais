@@ -20,8 +20,10 @@ export interface ProdutoDelivery {
   categoria: string;
   descricao: string;
   imagem: string;
-  /** Preço base em centavos (quando não usa tamanhos) */
+  /** Preço base em centavos (quando não usa tamanhos nem variantes) */
   precoCentavos?: number;
+  /** Lista de sabores/opções diretas dentro do mesmo card (ex.: Refrigerante 2L) */
+  variantes?: OpcaoComPreco[];
   /** Se true, abre modal de montagem com tamanhos/sabores/bordas/adicionais */
   montavel?: boolean;
   tamanhos?: TamanhoProduto[];
@@ -198,60 +200,40 @@ export const DELIVERY_CONFIG: Record<"pizzaria" | "acai", DeliveryConfig> = {
         adicionaisDisponiveis: ADICIONAIS_PIZZA,
       },
       {
-        id: "bebida-coca-2l",
-        nome: "Coca-Cola Original 2L",
+        id: "bebida-refri-2l",
+        nome: "Refrigerante 2 Litros",
         categoria: "Bebidas",
-        descricao: "Garrafa 2 litros bem gelada.",
+        descricao: "Escolha os sabores desejados abaixo (bem gelados).",
         imagem: "/images/pizzaria/ambiente.jpg",
-        precoCentavos: 1400,
+        variantes: [
+          { id: "coca-2l", nome: "Coca-Cola Original", precoCentavos: 1400 },
+          { id: "coca-zero-2l", nome: "Coca-Cola Sem Açúcar", precoCentavos: 1400 },
+          { id: "guarana-2l", nome: "Guaraná Antarctica", precoCentavos: 1300 },
+          { id: "sprite-2l", nome: "Sprite", precoCentavos: 1300 },
+        ],
       },
       {
-        id: "bebida-coca-zero-2l",
-        nome: "Coca-Cola Sem Açúcar 2L",
+        id: "bebida-refri-lata",
+        nome: "Refrigerante Lata 350ml",
         categoria: "Bebidas",
-        descricao: "Garrafa 2 litros zero açúcar bem gelada.",
+        descricao: "Latas 350ml bem geladas.",
         imagem: "/images/pizzaria/ambiente.jpg",
-        precoCentavos: 1400,
+        variantes: [
+          { id: "coca-lata", nome: "Coca-Cola Original", precoCentavos: 700 },
+          { id: "coca-zero-lata", nome: "Coca-Cola Sem Açúcar", precoCentavos: 700 },
+          { id: "guarana-lata", nome: "Guaraná Antarctica", precoCentavos: 650 },
+        ],
       },
       {
-        id: "bebida-guarana-2l",
-        nome: "Guaraná Antarctica 2L",
-        categoria: "Bebidas",
-        descricao: "Garrafa 2 litros bem gelada.",
-        imagem: "/images/pizzaria/ambiente.jpg",
-        precoCentavos: 1300,
-      },
-      {
-        id: "bebida-coca-lata",
-        nome: "Coca-Cola Lata 350ml",
-        categoria: "Bebidas",
-        descricao: "Lata 350ml bem gelada.",
-        imagem: "/images/pizzaria/ambiente.jpg",
-        precoCentavos: 700,
-      },
-      {
-        id: "bebida-guarana-lata",
-        nome: "Guaraná Antarctica Lata 350ml",
-        categoria: "Bebidas",
-        descricao: "Lata 350ml bem gelada.",
-        imagem: "/images/pizzaria/ambiente.jpg",
-        precoCentavos: 650,
-      },
-      {
-        id: "bebida-agua-sem-gas",
-        nome: "Água Mineral sem Gás 500ml",
+        id: "bebida-agua",
+        nome: "Água Mineral 500ml",
         categoria: "Bebidas",
         descricao: "Água mineral gelada 500ml.",
         imagem: "/images/pizzaria/ambiente.jpg",
-        precoCentavos: 500,
-      },
-      {
-        id: "bebida-agua-com-gas",
-        nome: "Água Mineral com Gás 500ml",
-        categoria: "Bebidas",
-        descricao: "Água mineral com gás gelada 500ml.",
-        imagem: "/images/pizzaria/ambiente.jpg",
-        precoCentavos: 550,
+        variantes: [
+          { id: "agua-sem-gas", nome: "Sem Gás", precoCentavos: 500 },
+          { id: "agua-com-gas", nome: "Com Gás", precoCentavos: 550 },
+        ],
       },
     ],
   },
@@ -385,20 +367,15 @@ export const DELIVERY_CONFIG: Record<"pizzaria" | "acai", DeliveryConfig> = {
         precoCentavos: 900,
       },
       {
-        id: "bebida-agua-sem-gas-acai",
-        nome: "Água Mineral sem Gás 500ml",
+        id: "bebida-agua-acai",
+        nome: "Água Mineral 500ml",
         categoria: "Bebidas",
         descricao: "Água mineral gelada 500ml.",
         imagem: "/images/acai/ambiente.jpg",
-        precoCentavos: 500,
-      },
-      {
-        id: "bebida-agua-com-gas-acai",
-        nome: "Água Mineral com Gás 500ml",
-        categoria: "Bebidas",
-        descricao: "Água mineral com gás gelada 500ml.",
-        imagem: "/images/acai/ambiente.jpg",
-        precoCentavos: 550,
+        variantes: [
+          { id: "agua-sem-gas-acai", nome: "Sem Gás", precoCentavos: 500 },
+          { id: "agua-com-gas-acai", nome: "Com Gás", precoCentavos: 550 },
+        ],
       },
     ],
   },
