@@ -5,6 +5,7 @@ export interface ItemCatalogo {
   descricao: string;
   detalhe: string; // Ex: "45 min" ou "8 fatias" ou "500 ml"
   precoIlustrativo: string;
+  precoCentavos?: number;
   imagem: string;
 }
 
@@ -32,9 +33,10 @@ export interface TemaSegmento {
 }
 
 export interface SegmentoConfig {
-  slug: "barbearia" | "estetica" | "unhas" | "pizzaria" | "acai";
+  slug: "barbearia" | "estetica" | "unhas" | "pizzaria" | "acai" | "eventos";
   modoDemonstracao: boolean;
   tipoAcao: "agendamento" | "pedido";
+  opcoesExtrasPedido?: string[];
   marca: {
     monograma: string;
     nome: string;
@@ -536,6 +538,13 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
     slug: "pizzaria",
     modoDemonstracao: true,
     tipoAcao: "pedido",
+    opcoesExtrasPedido: [
+      "Borda recheada (Catupiry)",
+      "Azeite trufado à parte",
+      "Sem cebola",
+      "Cortar em 8 fatias",
+      "Retirada no balcão",
+    ],
     marca: {
       monograma: "FP",
       nome: "Forneria Pietra",
@@ -603,7 +612,8 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
           categoria: "Clássicas",
           descricao: "Molho de tomate pelati, mozzarella fior di latte, manjericão fresco e azeite extravirgem.",
           detalhe: "Individual / Grande",
-          precoIlustrativo: "R$ 68",
+          precoIlustrativo: "R$ 68,00",
+          precoCentavos: 6800,
           imagem: "/images/pizzaria/hero.jpg",
         },
         {
@@ -612,7 +622,8 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
           categoria: "Especiais",
           descricao: "Presunto cru italiano, folhas frescas de rúcula, lascas de parmesão e fio de azeite.",
           detalhe: "Individual / Grande",
-          precoIlustrativo: "R$ 86",
+          precoIlustrativo: "R$ 86,00",
+          precoCentavos: 8600,
           imagem: "/images/pizzaria/sabores.jpg",
         },
         {
@@ -621,7 +632,8 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
           categoria: "Clássicas",
           descricao: "Linguiça calabresa curada fatiada fina, cebola roxa marinada e orégano fresco.",
           detalhe: "Individual / Grande",
-          precoIlustrativo: "R$ 74",
+          precoIlustrativo: "R$ 74,00",
+          precoCentavos: 7400,
           imagem: "/images/pizzaria/hero.jpg",
         },
         {
@@ -630,7 +642,8 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
           categoria: "Especiais",
           descricao: "Mozzarella, gorgonzola dolce, fontina e parmesão finalizados com toque de mel.",
           detalhe: "Individual / Grande",
-          precoIlustrativo: "R$ 84",
+          precoIlustrativo: "R$ 84,00",
+          precoCentavos: 8400,
           imagem: "/images/pizzaria/sabores.jpg",
         },
       ],
@@ -680,6 +693,16 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
     slug: "acai",
     modoDemonstracao: true,
     tipoAcao: "pedido",
+    opcoesExtrasPedido: [
+      "Morango fresco",
+      "Banana fatiada",
+      "Granola artesanal",
+      "Leite em pó",
+      "Mel puro",
+      "Paçoca crocante",
+      "Leite condensado",
+      "Opção zero açúcar",
+    ],
     marca: {
       monograma: "AN",
       nome: "Açaí Nativo",
@@ -745,7 +768,8 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
           categoria: "Copos",
           descricao: "Açaí cremoso + 3 acompanhamentos à escolha (frutas frescas, granola, leite em pó ou mel).",
           detalhe: "300 ml",
-          precoIlustrativo: "R$ 19",
+          precoIlustrativo: "R$ 19,00",
+          precoCentavos: 1900,
           imagem: "/images/acai/taca.jpg",
         },
         {
@@ -754,7 +778,8 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
           categoria: "Copos",
           descricao: "Açaí artesanal super cremoso + 4 acompanhamentos selecionados à sua escolha.",
           detalhe: "500 ml",
-          precoIlustrativo: "R$ 27",
+          precoIlustrativo: "R$ 27,00",
+          precoCentavos: 2700,
           imagem: "/images/acai/taca.jpg",
         },
         {
@@ -763,7 +788,8 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
           categoria: "Bowls",
           descricao: "Açaí puro servido com morango, banana, kiwi, granola artesanal dourada e mel puro.",
           detalhe: "450 ml",
-          precoIlustrativo: "R$ 32",
+          precoIlustrativo: "R$ 32,00",
+          precoCentavos: 3200,
           imagem: "/images/acai/hero.jpg",
         },
         {
@@ -772,7 +798,8 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
           categoria: "Combos",
           descricao: "1 litro de açaí cremoso com potinhos separados de frutas frescas e acompanhamentos.",
           detalhe: "1 Litro",
-          precoIlustrativo: "R$ 54",
+          precoIlustrativo: "R$ 54,00",
+          precoCentavos: 5400,
           imagem: "/images/acai/hero.jpg",
         },
       ],
@@ -814,6 +841,152 @@ export const SEGMENTOS_CONFIG: Record<SegmentoConfig["slug"], SegmentoConfig> = 
         nome: "Carolina S.",
         referencia: "Combo 1 Litro",
         texto: "Os acompanhamentos vêm separados e tudo muito bem embalado. Excelente padrão.",
+      },
+    ],
+  },
+
+  eventos: {
+    slug: "eventos",
+    modoDemonstracao: true,
+    tipoAcao: "agendamento",
+    marca: {
+      monograma: "MV",
+      nome: "Maison Verbena",
+      subtitulo: "Gastronomia & Eventos",
+      tagline: "Alta gastronomia, mesas postas autorais e serviço de salão impecável.",
+      descricaoCurta:
+        "Buffet de alto padrão para casamentos, recepções intimistas e eventos corporativos, unindo gastronomia refinada, mesas postas e equipe completa de garçons e maître.",
+    },
+    tema: {
+      bg: "#F9F6F0",
+      surface: "#EFE9DE",
+      card: "#FFFFFF",
+      border: "#E2D8C7",
+      text: "#1F1B18",
+      textMuted: "#645A50",
+      accent: "#A88952",
+      accentContrast: "#FFFFFF",
+      ctaBg: "#1F1B18",
+      ctaText: "#F9F6F0",
+      darkSectionBg: "#1A1917",
+      darkSectionText: "#F9F6F0",
+    },
+    contato: {
+      whatsappNumero: "5500999990000",
+      whatsappExibicao: "(00) 99999-0000 (Ilustrativo)",
+      mensagemPadrao:
+        "Olá! Gostaria de solicitar uma proposta personalizada da Maison Verbena para o meu evento.",
+      instagramHandle: "@maisonverbena.eventos",
+      instagramUrl: "https://www.instagram.com/",
+      enderecoLinha1: "Alameda das Magnólias, 740 — Espaço Degustação",
+      enderecoLinha2: "Jardim Europa • Cidade Exemplo — SP",
+      cep: "CEP 00000-000",
+      googleMapsUrl: "https://www.google.com/maps/search/?api=1&query=Jardim+Europa+Sao+Paulo+SP",
+    },
+    horarios: [
+      { dias: "Atendimento & Degustação", horario: "Segunda a Sexta, 09h às 19h" },
+      { dias: "Realização de Eventos", horario: "Todos os dias sob reserva" },
+    ],
+    hero: {
+      eyebrow: "Alta Gastronomia • Mesas Postas • Serviço de Garçons",
+      titulo: "Recepções memoráveis com gastronomia autoral e serviço impecável.",
+      subtitulo:
+        "Do menu empratado às ilhas gastronômicas, cuidamos da mesa posta com porcelanas e cristais e de toda a equipe de garçons e maître para você apenas celebrar.",
+      ctaPrincipal: "Solicitar Orçamento no WhatsApp",
+      ctaSecundario: "Conhecer Experiências",
+      imagem: "/images/eventos/hero.jpg",
+      destaques: [
+        { titulo: "Alta Gastronomia", subtitulo: "Menus autorais" },
+        { titulo: "Mesas Postas", subtitulo: "Louças, cristais e flores" },
+        { titulo: "Garçons & Maître", subtitulo: "Serviço de salão completo" },
+      ],
+    },
+    catalogo: {
+      eyebrow: "Experiências & Formatos",
+      titulo: "Cada evento desenhado sob medida nos mínimos detalhes.",
+      subtitulo:
+        "Escolha o formato ideal para sua celebração e solicite uma proposta personalizada pelo WhatsApp.",
+      labelBotaoItem: "Solicitar orçamento",
+      itens: [
+        {
+          id: "jantar-empratado",
+          nome: "Jantar Empratado em 3 Tempos",
+          categoria: "Alta Gastronomia",
+          descricao:
+            "Entrada, prato principal e sobremesa finalizados na hora pelo chef, servidos à mesa por garçons uniformizados.",
+          detalhe: "A partir de 20 convidados",
+          precoIlustrativo: "Sob consulta",
+          imagem: "/images/eventos/mesa-posta.jpg",
+        },
+        {
+          id: "ilha-gastronomica",
+          nome: "Ilha Gastronômica & Antepastos",
+          categoria: "Coquetel",
+          descricao:
+            "Curadoria de queijos finos, charcutaria artesanal, finger foods quentes e frios montados em travessas nobres.",
+          detalhe: "A partir de 30 convidados",
+          precoIlustrativo: "Sob consulta",
+          imagem: "/images/eventos/garcom.jpg",
+        },
+        {
+          id: "buffet-rechaud",
+          nome: "Buffet Clássico em Réchauds Nobres",
+          categoria: "Alta Gastronomia",
+          descricao:
+            "Estação quente completa com pratos contemporâneos, guarnições refinadas e reposição contínua pela brigada.",
+          detalhe: "A partir de 40 convidados",
+          precoIlustrativo: "Sob consulta",
+          imagem: "/images/eventos/gastronomia.jpg",
+        },
+        {
+          id: "mesa-posta-salao",
+          nome: "Mesa Posta Completa + Equipe de Garçons",
+          categoria: "Salão & Mesa Posta",
+          descricao:
+            "Montagem com sousplats, porcelanas, taças de cristal, guardanapos de linho, arranjos florais, maître e garçons.",
+          detalhe: "Serviço completo",
+          precoIlustrativo: "Sob consulta",
+          imagem: "/images/eventos/hero.jpg",
+        },
+      ],
+    },
+    sobre: {
+      eyebrow: "Nosso Padrão",
+      titulo: "Hospitalidade refinada para casamentos, jantares e corporativos.",
+      paragrafos: [
+        "A Maison Verbena une cozinha contemporânea de alto nível, estética impecável de mesa posta e uma brigada treinada de garçons e maîtres para conduzir o salão com discrição e elegância.",
+        "Atendemos desde jantares intimistas em residência até recepções corporativas e celebrações sociais completas — sempre com planejamento personalizado.",
+      ],
+      diferenciais: [
+        { titulo: "Brigada uniformizada", descricao: "Garçons, copeiros e maître experientes." },
+        { titulo: "Acervo próprio", descricao: "Porcelanas finas, cristais, talheres e linho." },
+        { titulo: "Menu sob medida", descricao: "Degustação prévia e adaptações alimentares." },
+      ],
+      imagem: "/images/eventos/mesa-posta.jpg",
+    },
+    galeria: [
+      { titulo: "Mesa Posta com Cristais & Flores", categoria: "Mesa Posta", imagem: "/images/eventos/hero.jpg" },
+      { titulo: "Jantar Empratado à Luz de Velas", categoria: "Alta Gastronomia", imagem: "/images/eventos/mesa-posta.jpg" },
+      { titulo: "Estação de Buffet & Réchauds", categoria: "Buffet", imagem: "/images/eventos/gastronomia.jpg" },
+    ],
+    depoimentos: [
+      {
+        id: "ev1",
+        nome: "Helena & Ricardo",
+        referencia: "Jantar de Casamento Intimista",
+        texto: "A mesa posta parecia saída de revista e os garçons conduziram todo o jantar com uma elegância impecável.",
+      },
+      {
+        id: "ev2",
+        nome: "Marina B.",
+        referencia: "Recepção Corporativa",
+        texto: "Comida quente, apresentação refinada e zero preocupação para nossa equipe. Todos os convidados elogiaram.",
+      },
+      {
+        id: "ev3",
+        nome: "cláudia M.",
+        referencia: "Aniversário em Casa",
+        texto: "Transformaram minha sala de jantar em um restaurante estrelado. Serviço de salão nota dez.",
       },
     ],
   },

@@ -68,9 +68,19 @@ export const DEMOS_CONFIG: DemoSegmento[] = [
     titulo: "Açaí Nativo",
     segmento: "Açaiteria & Gelatos",
     descricao:
-      "Apresentação vibrante de copos, bowls e combos com frutas frescas e pedido facilitado pelo WhatsApp.",
+      "Cardápio montável com copos, bowls, acompanhamentos selecionáveis e pedido pronto pelo WhatsApp.",
     status: "disponivel",
     imagem: "/images/acai/hero.jpg",
+  },
+  {
+    slug: "eventos",
+    rota: "/eventos",
+    titulo: "Maison Verbena",
+    segmento: "Eventos & Alta Gastronomia",
+    descricao:
+      "Buffet de alto padrão com menus autorais, mesas postas com cristais e flores e equipe completa de garçons e maître.",
+    status: "disponivel",
+    imagem: "/images/eventos/hero.jpg",
   },
 ];
 

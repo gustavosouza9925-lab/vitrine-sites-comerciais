@@ -28,7 +28,7 @@ export default function HomeVitrinePage() {
         <div className="max-w-2xl">
           <p className="inline-flex items-center gap-2 rounded-full border border-[#DFD1BC] bg-[#F4EDE2] px-3.5 py-1.5 text-[11px] font-medium tracking-[0.18em] uppercase text-[#8A6D43]">
             <Sparkles className="h-3.5 w-3.5 text-[#B59461]" />
-            6 Demonstrações Interativas Disponíveis
+            7 Demonstrações Interativas Disponíveis
           </p>
           <h1 className="mt-5 font-serif text-4xl font-medium leading-tight text-[#2A2420] sm:text-5xl">
             Sites profissionais desenhados para valorizar negócios locais.

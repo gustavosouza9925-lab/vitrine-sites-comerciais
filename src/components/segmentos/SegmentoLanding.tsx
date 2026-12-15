@@ -13,6 +13,10 @@ import {
   ArrowUpRight,
   Quote,
   Sparkles,
+  ShoppingBag,
+  Plus,
+  Minus,
+  Check,
 } from "lucide-react";
 import {
   type SegmentoConfig,
@@ -31,6 +35,73 @@ export function SegmentoLanding({ config }: Props) {
     categoria: string;
     imagem: string;
   } | null>(null);
+
+  // Estado do cardápio montável (ativo quando config.tipoAcao === "pedido")
+  const [sacola, setSacola] = useState<Record<string, number>>({});
+  const [extrasSelecionados, setExtrasSelecionados] = useState<string[]>([]);
+  const [observacaoPedido, setObservacaoPedido] = useState("");
+  const [sacolaAberta, setSacolaAberta] = useState(false);
+
+  const ehPedido = config.tipoAcao === "pedido";
+
+  const alterarQtd = (id: string, delta: number) => {
+    setSacola((prev) => {
+      const atual = prev[id] || 0;
+      const prox = Math.max(0, atual + delta);
+      if (prox === 0) {
+        const { [id]: _, ...rest } = prev;
+        return rest;
+      }
+      return { ...prev, [id]: prox };
+    });
+  };
+
+  const toggleExtra = (extra: string) => {
+    setExtrasSelecionados((prev) =>
+      prev.includes(extra) ? prev.filter((e) => e !== extra) : [...prev, extra]
+    );
+  };
+
+  const itensNaSacola = config.catalogo.itens
+    .filter((item) => (sacola[item.id] || 0) > 0)
+    .map((item) => ({
+      ...item,
+      quantidade: sacola[item.id] || 0,
+    }));
+
+  const totalItens = itensNaSacola.reduce((acc, i) => acc + i.quantidade, 0);
+  const totalCentavos = itensNaSacola.reduce(
+    (acc, i) => acc + (i.precoCentavos || 0) * i.quantidade,
+    0
+  );
+
+  const formatarReais = (centavos: number) =>
+    (centavos / 100).toLocaleString("pt-BR", {
+      style: "currency",
+      currency: "BRL",
+    });
+
+  const gerarLinkPedidoCompleto = () => {
+    const numero = config.contato.whatsappNumero.replace(/\D/g, "");
+    const linhas = [
+      `Olá! Gostaria de fazer o seguinte pedido na *${config.marca.nome}*:`,
+      "",
+      ...itensNaSacola.map(
+        (i) =>
+          `• ${i.quantidade}x ${i.nome} (${i.precoIlustrativo})`
+      ),
+    ];
+    if (extrasSelecionados.length > 0) {
+      linhas.push("", `*Acompanhamentos / Preferências:* ${extrasSelecionados.join(", ")}`);
+    }
+    if (observacaoPedido.trim()) {
+      linhas.push("", `*Observações / Entrega:* ${observacaoPedido.trim()}`);
+    }
+    if (totalCentavos > 0) {
+      linhas.push("", `*Total estimado:* ${formatarReais(totalCentavos)}`);
+    }
+    return `https://wa.me/${numero}?text=${encodeURIComponent(linhas.join("\n"))}`;
+  };
 
   const { tema } = config;
   const whatsappGeral = gerarLinkWhatsAppSegmento(config);
@@ -367,19 +438,59 @@ export function SegmentoLanding({ config }: Props) {
                         </span>
                       </div>
 
-                      <a
-                        href={linkWa}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                        style={{
-                          borderColor: tema.accent,
-                          color: tema.dark ? tema.text : tema.text,
-                        }}
-                        className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-semibold tracking-[0.1em] uppercase transition-opacity hover:opacity-80"
-                      >
-                        {config.catalogo.labelBotaoItem}
-                        <ArrowUpRight className="h-3.5 w-3.5" />
-                      </a>
+                      {ehPedido ? (
+                        (sacola[item.id] || 0) > 0 ? (
+                          <div
+                            style={{ borderColor: tema.accent }}
+                            className="mt-4 flex items-center justify-between rounded-full border px-2 py-1.5"
+                          >
+                            <button
+                              type="button"
+                              onClick={() => alterarQtd(item.id, -1)}
+                              aria-label={`Remover ${item.nome}`}
+                              className="inline-flex h-7 w-7 items-center justify-center rounded-full transition-opacity hover:opacity-75"
+                            >
+                              <Minus className="h-3.5 w-3.5" />
+                            </button>
+                            <span className="text-xs font-semibold">
+                              {sacola[item.id]} no pedido
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => alterarQtd(item.id, 1)}
+                              aria-label={`Adicionar mais ${item.nome}`}
+                              style={{ backgroundColor: tema.ctaBg, color: tema.ctaText }}
+                              className="inline-flex h-7 w-7 items-center justify-center rounded-full"
+                            >
+                              <Plus className="h-3.5 w-3.5" />
+                            </button>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            onClick={() => alterarQtd(item.id, 1)}
+                            style={{ backgroundColor: tema.ctaBg, color: tema.ctaText }}
+                            className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full px-4 py-2.5 text-xs font-semibold tracking-[0.1em] uppercase transition-opacity hover:opacity-90"
+                          >
+                            <Plus className="h-3.5 w-3.5" />
+                            Adicionar ao pedido
+                          </button>
+                        )
+                      ) : (
+                        <a
+                          href={linkWa}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          style={{
+                            borderColor: tema.accent,
+                            color: tema.dark ? tema.text : tema.text,
+                          }}
+                          className="mt-4 inline-flex w-full items-center justify-center gap-1.5 rounded-full border px-4 py-2.5 text-xs font-semibold tracking-[0.1em] uppercase transition-opacity hover:opacity-80"
+                        >
+                          {config.catalogo.labelBotaoItem}
+                          <ArrowUpRight className="h-3.5 w-3.5" />
+                        </a>
+                      )}
                     </div>
                   </article>
                 );
@@ -643,18 +754,189 @@ export function SegmentoLanding({ config }: Props) {
         </div>
       </footer>
 
-      {/* Botão flutuante WhatsApp */}
-      <a
-        href={whatsappGeral}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label="Falar pelo WhatsApp"
-        style={{ backgroundColor: tema.ctaBg, color: tema.ctaText }}
-        className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs font-semibold tracking-wider uppercase shadow-xl transition-transform hover:scale-105"
-      >
-        <MessageCircle className="h-4 w-4" />
-        <span className="hidden sm:inline">WhatsApp</span>
-      </a>
+      {/* Barra flutuante do Cardápio Montável (quando há itens na sacola) */}
+      {ehPedido && totalItens > 0 && (
+        <div className="fixed bottom-4 left-4 right-4 z-40 mx-auto max-w-xl">
+          <button
+            type="button"
+            onClick={() => setSacolaAberta(true)}
+            style={{ backgroundColor: tema.ctaBg, color: tema.ctaText }}
+            className="flex w-full items-center justify-between rounded-2xl px-5 py-4 shadow-2xl transition-transform hover:scale-[1.01]"
+          >
+            <span className="flex items-center gap-3 text-left">
+              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-black/20">
+                <ShoppingBag className="h-4 w-4" />
+              </span>
+              <span>
+                <span className="block text-xs font-semibold uppercase tracking-wider">
+                  {totalItens} {totalItens === 1 ? "item" : "itens"} no pedido
+                </span>
+                <span className="block text-xs opacity-90">
+                  Total estimado: {formatarReais(totalCentavos)}
+                </span>
+              </span>
+            </span>
+            <span className="rounded-full bg-black/20 px-4 py-2 text-xs font-semibold uppercase tracking-wider">
+              Finalizar pedido
+            </span>
+          </button>
+        </div>
+      )}
+
+      {/* Modal de Revisão e Envio do Pedido Montado */}
+      {ehPedido && sacolaAberta && (
+        <div
+          className="fixed inset-0 z-50 flex items-end justify-center bg-black/75 p-0 backdrop-blur-sm sm:items-center sm:p-4"
+          onClick={() => setSacolaAberta(false)}
+        >
+          <div
+            style={{ backgroundColor: tema.bg, color: tema.text, borderColor: tema.border }}
+            className="max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-t-3xl border p-6 shadow-2xl sm:rounded-3xl"
+            onClick={(e) => e.stopPropagation()}
+          >
+            <div className="flex items-center justify-between border-b pb-4" style={{ borderColor: tema.border }}>
+              <div>
+                <h3 className="font-serif text-2xl font-medium">Seu Pedido</h3>
+                <p style={{ color: tema.textMuted }} className="text-xs">
+                  Revise os itens e envie pronto pelo WhatsApp
+                </p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setSacolaAberta(false)}
+                aria-label="Fechar sacola"
+                style={{ borderColor: tema.border }}
+                className="inline-flex h-9 w-9 items-center justify-center rounded-full border"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+
+            <div className="mt-4 space-y-3">
+              {itensNaSacola.map((item) => (
+                <div
+                  key={item.id}
+                  style={{ backgroundColor: tema.card, borderColor: tema.border }}
+                  className="flex items-center justify-between gap-3 rounded-xl border p-3.5"
+                >
+                  <div>
+                    <p className="text-sm font-medium">{item.nome}</p>
+                    <p style={{ color: tema.textMuted }} className="text-xs">
+                      {item.precoIlustrativo} cada
+                    </p>
+                  </div>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={() => alterarQtd(item.id, -1)}
+                      style={{ borderColor: tema.border }}
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full border"
+                    >
+                      <Minus className="h-3 w-3" />
+                    </button>
+                    <span className="w-5 text-center text-xs font-semibold">
+                      {item.quantidade}
+                    </span>
+                    <button
+                      type="button"
+                      onClick={() => alterarQtd(item.id, 1)}
+                      style={{ backgroundColor: tema.ctaBg, color: tema.ctaText }}
+                      className="inline-flex h-7 w-7 items-center justify-center rounded-full"
+                    >
+                      <Plus className="h-3 w-3" />
+                    </button>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            {config.opcoesExtrasPedido && config.opcoesExtrasPedido.length > 0 && (
+              <div className="mt-5">
+                <p className="text-xs font-semibold uppercase tracking-wider" style={{ color: tema.accent }}>
+                  Acompanhamentos / Preferências
+                </p>
+                <div className="mt-2.5 flex flex-wrap gap-2">
+                  {config.opcoesExtrasPedido.map((extra) => {
+                    const marcado = extrasSelecionados.includes(extra);
+                    return (
+                      <button
+                        key={extra}
+                        type="button"
+                        onClick={() => toggleExtra(extra)}
+                        style={
+                          marcado
+                            ? { backgroundColor: tema.ctaBg, color: tema.ctaText, borderColor: tema.ctaBg }
+                            : { borderColor: tema.border, color: tema.textMuted }
+                        }
+                        className="inline-flex items-center gap-1.5 rounded-full border px-3 py-1.5 text-xs font-medium transition-colors"
+                      >
+                        {marcado && <Check className="h-3 w-3" />}
+                        {extra}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+            )}
+
+            <div className="mt-5">
+              <label className="block text-xs font-semibold uppercase tracking-wider" style={{ color: tema.accent }}>
+                Observações ou endereço (opcional)
+              </label>
+              <textarea
+                rows={2}
+                value={observacaoPedido}
+                onChange={(e) => setObservacaoPedido(e.target.value)}
+                placeholder="Ex.: Entregar na Rua Exemplo, 123 — pagamento no Pix"
+                style={{
+                  backgroundColor: tema.card,
+                  borderColor: tema.border,
+                  color: tema.text,
+                }}
+                className="mt-2 w-full rounded-xl border p-3 text-xs focus:outline-none"
+              />
+            </div>
+
+            <div
+              style={{ borderColor: tema.border }}
+              className="mt-5 flex items-center justify-between border-t pt-4"
+            >
+              <span style={{ color: tema.textMuted }} className="text-xs uppercase tracking-wider">
+                Total estimado
+              </span>
+              <span className="font-serif text-2xl font-medium">
+                {formatarReais(totalCentavos)}
+              </span>
+            </div>
+
+            <a
+              href={gerarLinkPedidoCompleto()}
+              target="_blank"
+              rel="noopener noreferrer"
+              style={{ backgroundColor: tema.ctaBg, color: tema.ctaText }}
+              className="mt-5 flex w-full items-center justify-center gap-2 rounded-full px-6 py-4 text-xs font-semibold uppercase tracking-[0.12em] transition-opacity hover:opacity-90"
+            >
+              <MessageCircle className="h-4 w-4" />
+              Enviar pedido pronto pelo WhatsApp
+            </a>
+          </div>
+        </div>
+      )}
+
+      {/* Botão flutuante WhatsApp (oculta quando a barra da sacola está visível) */}
+      {!(ehPedido && totalItens > 0) && (
+        <a
+          href={whatsappGeral}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Falar pelo WhatsApp"
+          style={{ backgroundColor: tema.ctaBg, color: tema.ctaText }}
+          className="fixed bottom-5 right-5 z-40 inline-flex items-center gap-2 rounded-full px-4 py-3 text-xs font-semibold tracking-wider uppercase shadow-xl transition-transform hover:scale-105"
+        >
+          <MessageCircle className="h-4 w-4" />
+          <span className="hidden sm:inline">WhatsApp</span>
+        </a>
+      )}
 
       {/* Lightbox */}
       {fotoLightbox && (
