@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
-import { SEGMENTOS_CONFIG } from "@/config/segmentos";
-import { SegmentoLanding } from "@/components/segmentos/SegmentoLanding";
+import { DELIVERY_CONFIG } from "@/config/delivery";
+import { DeliveryLanding } from "@/components/delivery/DeliveryLanding";
 
-const config = SEGMENTOS_CONFIG.pizzaria;
+const config = DELIVERY_CONFIG.pizzaria;
 
 export const metadata: Metadata = {
   title: `${config.marca.nome} — ${config.marca.subtitulo}`,
@@ -15,5 +15,5 @@ export const metadata: Metadata = {
 };
 
 export default function PizzariaPage() {
-  return <SegmentoLanding config={config} />;
+  return <DeliveryLanding config={config} />;
 }
