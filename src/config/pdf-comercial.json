@@ -1,11 +1,9 @@
 {
-  "urlDemonstracao": "https://vitrine-sites-comerciais.vercel.app/salao",
-  "tituloDemonstracao": "Demonstração: Salão de Beleza (Maison Lumière)",
+  "urlDemonstracao": "https://vitrine-sites-comerciais.vercel.app/",
+  "tituloDemonstracao": "Vitrine Completa de Demonstrações (7 Segmentos)",
   "contatoComercial": {
-    "nomeOuEstudio": "[SEU NOME OU ESTÚDIO]",
+    "nomeOuEstudio": "Gustavo Souza",
     "whatsappExibicao": "(51) 99959-8698",
-    "whatsappNumero": "5551999598698",
-    "instagram": "@seu.instagram",
-    "email": "contato@seudominio.com.br"
+    "whatsappNumero": "5551999598698"
   }
 }

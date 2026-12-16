@@ -35,7 +35,7 @@ async function main() {
     type: "svg",
     margin: 1,
     width: 170,
-    color: { dark: "#1C2127", light: "#FFFFFF" },
+    color: { dark: "#14171C", light: "#FFFFFF" },
   });
 
   const capaImg = imgToDataUri("public/images/salao/capa-pdf.jpg");
@@ -43,7 +43,7 @@ async function main() {
 
   const whatsappNum = config.contatoComercial.whatsappNumero.replace(/\D/g, "");
   const whatsappLink = `https://wa.me/${whatsappNum}?text=${encodeURIComponent(
-    "Olá! Vi a apresentação comercial e gostaria de conversar sobre a criação de um site para o meu negócio."
+    "Olá Gustavo! Vi sua apresentação comercial e gostaria de conversar sobre um site para o meu negócio."
   )}`;
 
   const html = `<!DOCTYPE html>
@@ -83,8 +83,114 @@ async function main() {
     .page:last-child {
       page-break-after: auto;
     }
+    .page-cover {
+      padding: 0;
+      background: #14171C;
+      color: #F8F7F4;
+    }
+    .cover-photo-wrap {
+      position: relative;
+      width: 100%;
+      height: 128mm;
+      overflow: hidden;
+    }
+    .cover-photo {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.84) contrast(1.04);
+    }
+    .cover-photo-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, rgba(20,23,28,0.22) 0%, rgba(20,23,28,0.12) 45%, rgba(20,23,28,0.96) 100%);
+    }
+    .cover-top-badge {
+      position: absolute;
+      top: 16mm;
+      left: 20mm;
+      right: 20mm;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 9pt;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: #F4EFE6;
+    }
+    .cover-pill-top {
+      background: rgba(20,23,28,0.68);
+      border: 1px solid rgba(210,184,147,0.55);
+      color: #E4CFAF;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 8.5pt;
+      letter-spacing: 0.16em;
+    }
+    .cover-body {
+      padding: 6mm 20mm 18mm 20mm;
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .cover-accent-line {
+      width: 52px;
+      height: 3px;
+      background: #D2B893;
+      border-radius: 2px;
+    }
+    .cover-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-weight: 500;
+      font-size: 38pt;
+      line-height: 1.09;
+      color: #FFFFFF;
+      margin-top: 16px;
+    }
+    .cover-title span {
+      color: #D9BF96;
+    }
+    .cover-lead {
+      font-size: 13pt;
+      line-height: 1.58;
+      color: #C9CFD6;
+      margin-top: 18px;
+      max-width: 158mm;
+    }
+    .cover-highlights {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 24px;
+    }
+    .cover-hl-card {
+      background: #1D222A;
+      border: 1px solid #2E3642;
+      border-radius: 12px;
+      padding: 14px 15px;
+    }
+    .cover-hl-num {
+      font-size: 8.5pt;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: #D2B893;
+    }
+    .cover-hl-title {
+      font-family: Georgia, "Times New Roman", serif;
+      font-size: 13pt;
+      color: #FFFFFF;
+      margin-top: 5px;
+    }
+    .cover-hl-desc {
+      font-size: 9pt;
+      line-height: 1.45;
+      color: #9DA6B1;
+      margin-top: 4px;
+    }
     .page-dark {
-      background: #1C2127;
+      background: #14171C;
       color: #F8F7F4;
     }
     .eyebrow {
@@ -101,40 +207,20 @@ async function main() {
       font-family: Georgia, "Times New Roman", serif;
       font-weight: 500;
     }
-    .hero-title {
-      font-size: 36pt;
-      line-height: 1.12;
-      margin-top: 14px;
-      color: #1C2127;
-    }
     .section-title {
       font-size: 27pt;
       line-height: 1.15;
       margin-top: 12px;
     }
     .lead {
-      font-size: 12.5pt;
+      font-size: 12pt;
       line-height: 1.6;
       color: #555D66;
-      margin-top: 16px;
-      max-width: 150mm;
+      margin-top: 14px;
+      max-width: 155mm;
     }
     .page-dark .lead {
       color: #C7CDD4;
-    }
-    .hero-photo {
-      width: 100%;
-      height: 112mm;
-      object-fit: cover;
-      border-radius: 14px;
-      margin-top: 18px;
-      box-shadow: 0 12px 30px rgba(28, 33, 39, 0.08);
-    }
-    .divider {
-      width: 44px;
-      height: 2px;
-      background: #8C7456;
-      margin-top: 18px;
     }
     .footer-bar {
       display: flex;
@@ -145,9 +231,10 @@ async function main() {
       font-size: 8.5pt;
       color: #7A8189;
     }
-    .page-dark .footer-bar {
-      border-top-color: #303740;
-      color: #939BA5;
+    .page-dark .footer-bar,
+    .page-cover .footer-bar {
+      border-top-color: #2B323C;
+      color: #8F98A3;
     }
     .grid-2 {
       display: grid;
@@ -219,8 +306,8 @@ async function main() {
       margin-top: 4px;
     }
     .demo-box {
-      background: #252C34;
-      border: 1px solid #38414C;
+      background: #1D222A;
+      border: 1px solid #303845;
       border-radius: 16px;
       padding: 20px;
       margin-top: 20px;
@@ -231,7 +318,7 @@ async function main() {
     }
     .demo-thumb {
       width: 100%;
-      height: 54mm;
+      height: 52mm;
       object-fit: cover;
       border-radius: 10px;
       margin-bottom: 12px;
@@ -241,7 +328,7 @@ async function main() {
       border-radius: 12px;
       padding: 12px;
       text-align: center;
-      color: #1C2127;
+      color: #14171C;
     }
     .qr-card svg {
       width: 150px;
@@ -259,13 +346,13 @@ async function main() {
       display: inline-block;
       margin-top: 12px;
       background: #D2B893;
-      color: #1C2127;
+      color: #14171C;
       text-decoration: none;
       font-size: 10pt;
       font-weight: 700;
       letter-spacing: 0.08em;
       text-transform: uppercase;
-      padding: 11px 20px;
+      padding: 11px 22px;
       border-radius: 999px;
     }
     .url-text {
@@ -277,57 +364,82 @@ async function main() {
       text-decoration: underline;
     }
     .contact-box {
-      background: #252C34;
-      border: 1px solid #38414C;
+      background: #1D222A;
+      border: 1px solid #303845;
       border-radius: 14px;
-      padding: 18px 20px;
-      margin-top: 18px;
+      padding: 20px 22px;
+      margin-top: 20px;
     }
     .contact-grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
-      gap: 10px 20px;
-      margin-top: 12px;
-      font-size: 10pt;
-      color: #E2E6EA;
+      gap: 14px 24px;
+      margin-top: 14px;
+      font-size: 11pt;
+      color: #FFFFFF;
     }
     .contact-label {
       display: block;
       font-size: 8pt;
       text-transform: uppercase;
-      letter-spacing: 0.14em;
-      color: #9DA5AE;
-      margin-bottom: 2px;
+      letter-spacing: 0.16em;
+      color: #9DA6B1;
+      margin-bottom: 4px;
     }
     .contact-link {
-      color: #F8F7F4;
+      color: #D9BF96;
       text-decoration: none;
+      font-weight: 600;
     }
   </style>
 </head>
 <body>
 
-  <!-- PÁGINA 1: APRESENTAÇÃO -->
-  <section class="page">
-    <div>
-      <p class="eyebrow">Apresentação Comercial • Presença Digital</p>
-      <h1 class="hero-title">Seu negócio merece uma presença digital profissional.</h1>
-      <div class="divider"></div>
-      <p class="lead">
-        Criamos sites modernos, claros e sob medida para pequenos negócios que desejam apresentar
-        sua marca com mais profissionalismo e facilitar o contato direto com seus clientes.
-      </p>
-      <img class="hero-photo" src="${capaImg}" alt="Presença digital profissional em computador e celular" />
+  <!-- PÁGINA 1: CAPA EDITORIAL DE ALTO IMPACTO -->
+  <section class="page page-cover">
+    <div class="cover-photo-wrap">
+      <img class="cover-photo" src="${capaImg}" alt="Presença digital profissional" />
+      <div class="cover-photo-overlay"></div>
+      <div class="cover-top-badge">
+        <span class="cover-pill-top">Apresentação Comercial</span>
+        <span>${config.contatoComercial.nomeOuEstudio}</span>
+      </div>
     </div>
 
-    <div>
-      <p style="font-size: 11pt; line-height: 1.6; color: #4A525B; max-width: 155mm;">
-        Pensado especialmente para quem acessa pelo celular: visual limpo, carregamento rápido e
-        todas as informações essenciais do seu estabelecimento organizadas em um só lugar.
-      </p>
-      <div class="footer-bar" style="margin-top: 16px;">
-        <span>Criação de Sites &amp; Landing Pages</span>
-        <span>01 / 04</span>
+    <div class="cover-body">
+      <div>
+        <div class="cover-accent-line"></div>
+        <h1 class="cover-title">
+          Seu cliente já procura por você no celular.<br />
+          <span>O que ele encontra?</span>
+        </h1>
+        <p class="cover-lead">
+          Desenvolvemos sites e cardápios digitais sob medida para pequenos negócios que querem
+          transmitir profissionalismo imediato e transformar visitas em conversas diretas no WhatsApp.
+        </p>
+
+        <div class="cover-highlights">
+          <div class="cover-hl-card">
+            <span class="cover-hl-num">01 • VISUAL</span>
+            <h3 class="cover-hl-title">Cara de marca grande</h3>
+            <p class="cover-hl-desc">Design limpo e elegante pensado para valorizar o seu trabalho.</p>
+          </div>
+          <div class="cover-hl-card">
+            <span class="cover-hl-num">02 • CELULAR</span>
+            <h3 class="cover-hl-title">Leve e direto</h3>
+            <p class="cover-hl-desc">Feito para abrir rápido e encantar quem acessa pelo WhatsApp ou Instagram.</p>
+          </div>
+          <div class="cover-hl-card">
+            <span class="cover-hl-num">03 • CONTATO</span>
+            <h3 class="cover-hl-title">Direto no WhatsApp</h3>
+            <p class="cover-hl-desc">O cliente escolhe o serviço ou monta o pedido e já chama você pronto.</p>
+          </div>
+        </div>
+      </div>
+
+      <div class="footer-bar">
+        <span>Criação de Sites &amp; Páginas Profissionais</span>
+        <span>Deslize para ver na prática → 01 / 04</span>
       </div>
     </div>
   </section>
@@ -435,7 +547,7 @@ async function main() {
           <div class="benefit-badge">5</div>
           <div>
             <h3>Contato direto pelo WhatsApp</h3>
-            <p>O cliente escolhe o serviço de interesse e inicia a conversa já informando o que procura.</p>
+            <p>O cliente escolhe o serviço ou monta o pedido e inicia a conversa já informando o que procura.</p>
           </div>
         </div>
         <div class="benefit-item">
@@ -454,25 +566,25 @@ async function main() {
     </div>
   </section>
 
-  <!-- PÁGINA 4: DEMONSTRAÇÃO E CONTATO -->
+  <!-- PÁGINA 4: VITRINE DE DEMONSTRAÇÕES E CONTATO -->
   <section class="page page-dark">
     <div>
       <p class="eyebrow">Veja na Prática</p>
-      <h2 class="section-title" style="color: #F8F7F4;">Conheça uma demonstração real</h2>
+      <h2 class="section-title" style="color: #F8F7F4;">Explore nossas demonstrações reais</h2>
       <p class="lead">
-        Acesse o modelo abaixo pelo link ou aponte a câmera do celular para o QR Code e navegue
-        como um cliente faria.
+        Acesse a vitrine pelo link ou aponte a câmera do celular para o QR Code e navegue pelos
+        modelos prontos de Salão de Beleza, Barbearia, Estética, Unhas, Pizzaria, Açaiteria e Eventos.
       </p>
 
       <div class="demo-box">
         <div>
-          <img class="demo-thumb" src="${demoImg}" alt="Prévia da demonstração de Salão de Beleza" />
+          <img class="demo-thumb" src="${demoImg}" alt="Prévia da vitrine de demonstrações" />
           <h3 style="font-size: 16pt; color: #F8F7F4;">${config.tituloDemonstracao}</h3>
           <p style="font-size: 9.8pt; line-height: 1.5; color: #C7CDD4; margin-top: 6px;">
-            Exemplo ilustrativo mostrando serviços, equipe, galeria, localização e agendamento direto
-            pelo WhatsApp.
+            Navegue como um cliente faria: teste filtros, cardápio montável, galeria e botões
+            diretos para o WhatsApp.
           </p>
-          <a class="btn-link" href="${config.urlDemonstracao}">Abrir Demonstração</a>
+          <a class="btn-link" href="${config.urlDemonstracao}">Abrir Vitrine Completa</a>
           <a class="url-text" href="${config.urlDemonstracao}">${config.urlDemonstracao}</a>
         </div>
 
@@ -485,31 +597,23 @@ async function main() {
       <div class="contact-box">
         <p class="eyebrow">Vamos conversar sobre o seu site?</p>
         <p style="font-size: 10pt; color: #C7CDD4; margin-top: 6px;">
-          Envie uma mensagem para tirar dúvidas ou solicitar uma versão personalizada para o seu negócio.
+          Chame no WhatsApp para tirar dúvidas ou solicitar uma versão personalizada para o seu negócio.
         </p>
         <div class="contact-grid">
           <div>
-            <span class="contact-label">Responsável / Estúdio</span>
+            <span class="contact-label">Responsável</span>
             <span>${config.contatoComercial.nomeOuEstudio}</span>
           </div>
           <div>
-            <span class="contact-label">WhatsApp Comercial</span>
+            <span class="contact-label">WhatsApp</span>
             <a class="contact-link" href="${whatsappLink}">${config.contatoComercial.whatsappExibicao}</a>
-          </div>
-          <div>
-            <span class="contact-label">Instagram</span>
-            <span>${config.contatoComercial.instagram}</span>
-          </div>
-          <div>
-            <span class="contact-label">E-mail</span>
-            <span>${config.contatoComercial.email}</span>
           </div>
         </div>
       </div>
     </div>
 
     <div class="footer-bar">
-      <span>Apresentação Comercial • Personalizável para diversos segmentos</span>
+      <span>Apresentação Comercial • ${config.contatoComercial.nomeOuEstudio}</span>
       <span>04 / 04</span>
     </div>
   </section>
@@ -535,7 +639,6 @@ async function main() {
     { stdio: "inherit" }
   );
 
-  // Remove HTML temporário para manter entregáveis limpos
   fs.unlinkSync(TEMP_HTML);
 
   const stats = fs.statSync(PDF_PATH);
